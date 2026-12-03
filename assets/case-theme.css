@@ -49,3 +49,44 @@ html{scroll-padding-top:24px}body{background:radial-gradient(ellipse at 85% 0%,#
   font-size: .875rem;
   text-align: center;
 }
+
+/* Shared visual treatment for the portfolio and its project pages. */
+:root {
+  --bg: #11100f;
+  --panel: #1b1815;
+  --panel2: #231b16;
+  --line: #453830;
+  --fg: #f7efe5;
+  --muted: #c4b8ac;
+  --purple: #f4a37c;
+  --grad: linear-gradient(115deg, #ffc4a5, #e2855a);
+}
+body {
+  background: radial-gradient(ellipse at 82% 0%, #482b1e, transparent 48%), var(--bg);
+}
+.brand, .hero h1, .section-head h2, .cta h2, .end h2 {
+  font-family: Manrope, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.06em;
+}
+.brand { letter-spacing: -.035em; }
+.mark, .brandmark { color: #f4a37c; }
+.gradient, .kicker, .eyebrow { color: #f4a37c; }
+.visual, .card, .feature, .panel, .step, .cta, .end { border-radius: 9px; }
+.button, .btn.primary {
+  background: #f8b18f;
+  color: #20130e;
+  border-radius: 6px;
+}
+.button:hover, .btn.primary:hover { background: #ffcbaf; }
+.card p, .feature p, .step p, .panel ul { font-size: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .lead { animation: case-enter .65s cubic-bezier(.15,.7,.25,1) both; }
+  .hero .lead { animation-delay: .08s; }
+  .hero .visual, .hero .visual-card { animation: case-enter .75s .12s cubic-bezier(.15,.7,.25,1) both; }
+  @keyframes case-enter {
+    from { opacity: .35; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
