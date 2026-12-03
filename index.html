@@ -17,9 +17,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/portfolio/design.css">
+  <link rel="stylesheet" href="/assets/portfolio/orbit.css">
   <script defer src="/assets/services/gsap.min.js"></script>
   <script defer src="/assets/portfolio/ScrollTrigger.min.js"></script>
   <script defer src="/assets/portfolio/experience.js"></script>
+  <script type="module" src="/assets/portfolio/orbit.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -171,8 +173,18 @@
         <p class="eyebrow">Услуги</p>
         <h2 id="services-title">Чем могу помочь</h2>
       </header>
-      <div class="service-grid">
-        <article class="offer" data-reveal>
+      <div class="service-orbit">
+        <div class="orbit-viewport" aria-hidden="true">
+          <div class="orbit-nebula"></div>
+          <div class="orbit-frame">
+            <img class="orbit-cover" alt="" width="718" height="266">
+          </div>
+          <div class="orbit-canvas"></div>
+        </div>
+        <div class="orbit-body">
+          <p class="orbit-counter" aria-hidden="true"></p>
+          <div class="service-grid">
+        <article class="offer" id="orbit-service-1">
           <div class="offer-cover"><img src="/assets/services/tilda.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Сайты на Tilda</h3>
@@ -180,7 +192,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/tempo-magazine.html">Пример сайта</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Сайты на Tilda: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-2">
           <div class="offer-cover"><img src="/assets/services/frontend.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Сайты на коде</h3>
@@ -188,7 +200,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/techstore.html">Смотреть концепт</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Сайты на коде: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-3">
           <div class="offer-cover"><img src="/assets/services/telegram.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Telegram-боты</h3>
@@ -196,7 +208,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/booking-bot.html">Пример бота</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Telegram-боты: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-4">
           <div class="offer-cover"><img src="/assets/services/environment.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>3D-сцены</h3>
@@ -204,7 +216,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/ue5-environment.html">Смотреть концепт</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="3D-сцены: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-5">
           <div class="offer-cover"><img src="/assets/services/blueprints.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Игровая логика</h3>
@@ -212,7 +224,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/ue5-blueprints.html">Смотреть концепт</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Игровая логика: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-6">
           <div class="offer-cover"><img src="/assets/services/cinematics.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Синематики и рендер</h3>
@@ -220,7 +232,7 @@
             <div class="offer-links"><a class="text-link" href="/projects/ue5-cinematics.html">Смотреть концепт</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Синематики и рендер: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
-        <article class="offer" data-reveal>
+        <article class="offer" id="orbit-service-7">
           <div class="offer-cover"><img src="/assets/services/editing.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="offer-copy">
             <h3>Видеомонтаж</h3>
@@ -228,6 +240,24 @@
             <div class="offer-links"><a class="text-link" href="/editing/">Примеры монтажа</a><a href="https://t.me/yuonger61" target="_blank" rel="noopener" aria-label="Видеомонтаж: обсудить в Telegram">Обсудить</a></div>
           </div>
         </article>
+          </div>
+        </div>
+        <div class="orbit-controls" role="group" aria-label="Переключение услуг">
+          <div class="orbit-route">
+            <button type="button" aria-controls="orbit-service-1" aria-pressed="false">Tilda</button>
+            <button type="button" aria-controls="orbit-service-2" aria-pressed="false">Сайты на коде</button>
+            <button type="button" aria-controls="orbit-service-3" aria-pressed="false">Telegram-боты</button>
+            <button type="button" aria-controls="orbit-service-4" aria-pressed="false">3D-сцены</button>
+            <button type="button" aria-controls="orbit-service-5" aria-pressed="false">Игровая логика</button>
+            <button type="button" aria-controls="orbit-service-6" aria-pressed="false">Синематики</button>
+            <button type="button" aria-controls="orbit-service-7" aria-pressed="false">Видеомонтаж</button>
+          </div>
+          <div class="orbit-arrows">
+            <button type="button" class="orbit-prev" aria-label="Предыдущая услуга"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="orbit-next" aria-label="Следующая услуга"><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <p class="orbit-status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </section>
 
